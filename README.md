@@ -68,7 +68,7 @@ Client runs at `http://localhost:3000`
 
 ## Known Limitations & Trade-offs
 
-<<<<<<< HEAD
+
 - **No real-time updates** : the dashboard does not auto-refresh when AI enrichment completes. You need to manually reload the page to see the category, summary, and urgency appear after submission.
 - **Basic background processing** : AI enrichment uses `setImmediate()` which is sufficient but not production-grade. A proper job queue (BullMQ) would add retries and failure tracking.
 - **Free tier rate limits** : OpenRouter free models allow roughly 20 requests/minute and 200 requests/day. Submitting too many requests quickly will result in failed enrichments (records are still saved with null AI fields).
