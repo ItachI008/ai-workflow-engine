@@ -130,7 +130,7 @@ Client runs at `http://localhost:3000`.
 The project uses two distinct feature modules: `RequestsModule` and `AiModule`.
 
 - **RequestsModule** owns the HTTP layer — controller, service, DTO validation, and the Mongoose schema. It handles all CRUD concerns.
-- **AiModule** owns the AI integration in isolation — it imports `HttpModule` and `ConfigModule` and exposes only `AiService`. The requests module imports `AiModule` to inject `AiService`.
+- **AiModule** owns the AI integration in isolation, it imports `HttpModule` and `ConfigModule` and exposes only `AiService`. The requests module imports `AiModule` to inject `AiService`.
 
 This separation means the AI layer can be swapped, tested, or rate-limited independently without touching any request-handling logic.
 
@@ -179,5 +179,5 @@ Remember: respond with ONLY the JSON object. No other text.
 ## Known Limitations / Trade-offs
 
 - Dashboard uses Next.js Server Components with full page re-fetch on filter change. This is correct and simple, but a React Query approach would give smoother client-side transitions.
-- The `setImmediate()` fire-and-forget is sufficient but not production-grade; a proper queue (Bull, Inngest) would add retries and observability.
-- No authentication — this is a prototype/assessment build.
+- The `setImmediate()` fire-and-forget is sufficient but not production grade; a proper queue (Bull, Inngest) would add retries and observability.
+- No authentication, this is a prototype/assessment build.
